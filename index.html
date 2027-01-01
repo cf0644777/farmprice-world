@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b38">
+<title>FarmPrice World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f3;color:#203328}
+header{background:#176b38;color:white;padding:20px}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0}
+nav{display:flex;gap:18px;overflow:auto;background:#104d2a;padding:14px}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+main{max-width:950px;margin:auto;padding:18px}
+.hero{background:#dcefe0;padding:25px;border-radius:15px}
+.hero h2{font-size:27px;margin-top:0;color:#155b30}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd7ce;border-radius:8px;font-size:16px}
+button{background:#176b38;color:white;border:0;border-radius:8px;padding:12px 18px;font-size:15px;cursor:pointer}
+.section{margin-top:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:white;padding:16px;border-radius:12px;box-shadow:0 2px 7px #00000010}
+.card h3{margin:5px 0;color:#176b38}
+.price{font-size:21px;font-weight:bold}
+.small{color:#68766c;font-size:13px}
+.listing{background:white;padding:15px;border-radius:10px;margin:10px 0}
+footer{background:#104d2a;color:white;text-align:center;padding:25px;margin-top:35px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌱 FarmPrice World</h1>
+<p>Connecting Farmers, Buyers and Agricultural Markets</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#prices">Market Prices</a>
+<a href="#products">Products</a>
+<a href="#sell">Sell Produce</a>
+<a href="#about">About</a>
+</nav>
+
+<main>
+<section class="hero" id="home">
+<h2>Welcome to FarmPrice World 🌍</h2>
+<p>Discover agricultural products, compare market prices and connect with farmers and buyers.</p>
+<input id="search" placeholder="Search maize, beans, potatoes..." oninput="searchProducts()">
+<button onclick="document.getElementById('products').scrollIntoView()">Explore Products</button>
+</section>
+
+<section class="section" id="prices">
+<h2>📊 Agricultural Market Prices</h2>
+<p class="small">Illustrative sample prices in Kenya shillings. These are not live market quotations.</p>
+<div class="cards">
+<div class="card"><h3>🌽 Maize</h3><div class="price">KSh 50</div><p class="small">Per kg · Sample</p></div>
+<div class="card"><h3>🫘 Beans</h3><div class="price">KSh 120</div><p class="small">Per kg · Sample</p></div>
+<div class="card"><h3>🥔 Potatoes</h3><div class="price">KSh 45</div><p class="small">Per kg · Sample</p></div>
+<div class="card"><h3>🍅 Tomatoes</h3><div class="price">KSh 80</div><p class="small">Per kg · Sample</p></div>
+</div>
+</section>
+
+<section class="section" id="products">
+<h2>🛒 Agricultural Products</h2>
+<div id="productList">
+<div class="listing" data-name="maize"><h3>🌽 Maize</h3><p>Available agricultural produce</p></div>
+<div class="listing" data-name="beans"><h3>🫘 Beans</h3><p>Available agricultural produce</p></div>
+<div class="listing" data-name="potatoes"><h3>🥔 Potatoes</h3><p>Available agricultural produce</p></div>
+<div class="listing" data-name="tomatoes"><h3>🍅 Tomatoes</h3><p>Available agricultural produce</p></div>
+</div>
+</section>
+
+<section class="section" id="sell">
+<h2>📦 List Your Produce</h2>
+<p>Farmers can prepare a produce listing here.</p>
+<form onsubmit="addProduct(event)">
+<input id="farmer" placeholder="Your name" required>
+<input id="location" placeholder="County or town" required>
+<input id="produce" placeholder="Product name" required>
+<input id="quantity" type="number" min="1" placeholder="Quantity in kg" required>
+<input id="askingPrice" type="number" min="1" placeholder="Price per kg (KSh)" required>
+<button type="submit">Add Sample Listing</button>
+</form>
+<div id="message"></div>
+</section>
+
+<section class="section" id="about">
+<h2>About FarmPrice World</h2>
+<p>FarmPrice World aims to connect farmers, buyers and agricultural businesses, beginning in Kenya and expanding globally.</p>
+<p>Our mission is to make agricultural markets more accessible and transparent.</p>
+</section>
+</main>
+
+<footer>
+<h3>🌱 FarmPrice World</h3>
+<p>Growing Agriculture. Connecting Markets. Empowering Farmers.</p>
+<p>© 2027 FarmPrice World</p>
+</footer>
+
+<script>
+function searchProducts(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.listing').forEach(item=>{
+item.style.display=item.dataset.name.includes(q)?'block':'none';
+});
+}
+function addProduct(e){
+e.preventDefault();
+const name=document.getElementById('produce').value;
+const farmer=document.getElementById('farmer').value;
+const location=document.getElementById('location').value;
+const quantity=document.getElementById('quantity').value;
+const price=document.getElementById('askingPrice').value;
+const item=document.createElement('div');
+item.className='listing';
+const title=document.createElement('h3');
+title.textContent=name;
+const details=document.createElement('p');
+details.textContent='Seller: '+farmer+' | Location: '+location+' | Quantity: '+quantity+' kg | KSh '+price+'/kg';
+item.append(title,details);
+document.getElementById('productList').appendChild(item);
+document.getElementById('message').textContent='Sample listing added on this page!';
+e.target.reset();
+}
+</script>
+</body>
+</html>
