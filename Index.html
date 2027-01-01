@@ -1,0 +1,262 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FarmPrice World</title><style>body{font-family:Arial;margin:0;background:#eef3ee}header{background:#155b30;color:#fff;padding:15px;position:sticky;top:0}main{max-width:600px;margin:auto;padding:12px}.card{background:#fff;border-radius:14px;padding:15px;margin:12px 0}input,textarea,button{width:100%;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{background:#1e7d3a;color:#fff;border:0;font-weight:bold}.row{display:flex;gap:8px}.row button{background:#eef3ee;color:#155b30}.avatar{width:42px;height:42px;border-radius:50%;background:#1e7d3a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}.head{display:flex;gap:10px;align-items:center}.small{color:#666;font-size:13px}.comment{background:#f1f1f1;padding:8px;border-radius:10px;margin:5px 0}</style></head><body><header><h2>🌍 FarmPrice World</h2><div>Farmers · Buyers · Markets</div></header><main><div class="card"><h3>📦 Create Post</h3><input id="name" placeholder="Your name"><input id="place" placeholder="Location, e.g. Migori"><input id="product" placeholder="Product, e.g. Maize 90kg"><input id="price" placeholder="Price, e.g. KSh 50/kg"><input id="phone" placeholder="WhatsApp, e.g. 2547..."><textarea id="desc" placeholder="Write about your produce..."></textarea><button onclick="addPost()">Post</button></div><div id="feed"></div></main><script>let posts=JSON.parse(localStorage.getItem('farmPosts')||'[]');if(!posts.length)posts=[{name:'Castro Fidel',place:'Migori',product:'🌽 Maize 90kg',price:'KSh 50/kg',desc:'Fresh maize available.',phone:'',likes:0,comments:[]}];function save(){localStorage.setItem('farmPosts',JSON.stringify(posts));render()}function render(){let f=document.getElementById('feed');f.innerHTML='';posts.forEach((p,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML='<div class="head"><div class="avatar">'+p.name[0]+'</div><div><b>'+p.name+'</b><div class="small">'+p.place+'</div></div></div><h3>'+p.product+'</h3><p>'+p.desc+'</p><b>'+p.price+'</b><div class="row"><button onclick="likePost('+i+')">👍 Like ('+p.likes+')</button><button onclick="document.getElementById(\'c'+i+'\').focus()">💬 Comment</button><button onclick="msg('+i+')">📩 Message</button></div>'+p.comments.map(c=>'<div class="comment">'+c+'</div>').join('')+'<input id="c'+i+'" placeholder="Write a comment..."><button onclick="addComment('+i+')">Send Comment</button>';f.appendChild(d)})}function v(id){return document.getElementById(id).value.trim()}function addPost(){if(!v('name')||!v('product'))return alert('Enter name and product');posts.unshift({name:v('name'),place:v('place'),product:v('product'),price:v('price'),desc:v('desc'),phone:v('phone'),likes:0,comments:[]});save();alert('Posted!')}function likePost(i){posts[i].likes++;save()}function addComment(i){let e=document.getElementById('c'+i);if(e.value.trim()){posts[i].comments.push(e.value.trim());save()}}function msg(i){let p=posts[i];p.phone?window.open('https://wa.me/'+p.phone):alert('No WhatsApp number yet')}render();</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b38">
+<title>FarmPrice World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f3;color:#203328}
+header{background:#176b38;color:white;padding:20px}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0}
+nav{display:flex;gap:18px;overflow:auto;background:#104d2a;padding:14px}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+main{max-width:950px;margin:auto;padding:18px}
+.hero{background:#dcefe0;padding:25px;border-radius:15px}
+.hero h2{font-size:27px;margin-top:0;color:#155b30}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd7ce;border-radius:8px;font-size:16px}
+button{background:#176b38;color:white;border:0;border-radius:8px;padding:12px 18px;font-size:15px;cursor:pointer}
+.section{margin-top:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:white;padding:16px;border-radius:12px;box-shadow:0 2px 7px #00000010}
+.card h3{margin:5px 0;color:#176b38}
+.price{font-size:21px;font-weight:bold}
+.small{color:#68766c;font-size:13px}
+.listing{background:white;padding:15px;border-radius:10px;margin:10px 0}
+footer{background:#104d2a;color:white;text-align:center;padding:25px;margin-top:35px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌱 FarmPrice World</h1>
+<p>Connecting Farmers, Buyers and Agricultural Markets</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#prices">Market Prices</a>
+<a href="#products">Products</a>
+<a href="#sell">Sell Produce</a>
+<a href="#about">About</a>
+</nav>
+
+<main>
+<section class="hero" id="home">
+<h2>Welcome to FarmPrice World 🌍</h2>
+<p>Discover agricultural products, compare market prices and connect with farmers and buyers.</p>
+<input id="search" placeholder="Search maize, beans, potatoes..." oninput="searchProducts()">
+<button onclick="document.getElementById('products').scrollIntoView()">Explore Products</button>
+</section>
+
+<section class="section" id="prices">
+<h2>📊 Agricultural Market Prices</h2>
+<p class="small">Illustrative sample prices in Kenya shillings. These are not live market quotations.</p>
+<div class="cards">
+<div class="card"><h3>🌽 Maize</h3><div class="price">KSh 50</div><p class="small">Per kg · Sample</p></div>
+<div class="card"><h3>🫘 Beans</h3><div class="price">KSh 120</div><p class="small">Per kg · Sample</p></div>
+<div class="card"><h3>🥔 Potatoes</h3><div class="price">KSh 45</div><p class="small">Per kg · Sample</p></div>
+<div class="card"><h3>🍅 Tomatoes</h3><div class="price">KSh 80</div><p class="small">Per kg · Sample</p></div>
+</div>
+</section>
+
+<section class="section" id="products">
+<h2>🛒 Agricultural Products</h2>
+<div id="productList">
+<div class="listing" data-name="maize"><h3>🌽 Maize</h3><p>Available agricultural produce</p></div>
+<div class="listing" data-name="beans"><h3>🫘 Beans</h3><p>Available agricultural produce</p></div>
+<div class="listing" data-name="potatoes"><h3>🥔 Potatoes</h3><p>Available agricultural produce</p></div>
+<div class="listing" data-name="tomatoes"><h3>🍅 Tomatoes</h3><p>Available agricultural produce</p></div>
+</div>
+</section>
+
+<section class="section" id="sell">
+<h2>📦 List Your Produce</h2>
+<p>Farmers can prepare a produce listing here.</p>
+<form onsubmit="addProduct(event)">
+<input id="farmer" placeholder="Your name" required>
+<input id="location" placeholder="County or town" required>
+<input id="produce" placeholder="Product name" required>
+<input id="quantity" type="number" min="1" placeholder="Quantity in kg" required>
+<input id="askingPrice" type="number" min="1" placeholder="Price per kg (KSh)" required>
+<button type="submit">Add Sample Listing</button>
+</form>
+<div id="message"></div>
+</section>
+
+<section class="section" id="about">
+<h2>About FarmPrice World</h2>
+<p>FarmPrice World aims to connect farmers, buyers and agricultural businesses, beginning in Kenya and expanding globally.</p>
+<p>Our mission is to make agricultural markets more accessible and transparent.</p>
+</section>
+</main>
+
+<footer>
+<h3>🌱 FarmPrice World</h3>
+<p>Growing Agriculture. Connecting Markets. Empowering Farmers.</p>
+<p>© 2027 FarmPrice World</p>
+</footer>
+
+<script>
+function searchProducts(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.listing').forEach(item=>{
+item.style.display=item.dataset.name.includes(q)?'block':'none';
+});
+}
+function addProduct(e){
+e.preventDefault();
+const name=document.getElementById('produce').value;
+const farmer=document.getElementById('farmer').value;
+const location=document.getElementById('location').value;
+const quantity=document.getElementById('quantity').value;
+const price=document.getElementById('askingPrice').value;
+const item=document.createElement('div');
+item.className='listing';
+const title=document.createElement('h3');
+title.textContent=name;
+const details=document.createElement('p');
+details.textContent='Seller: '+farmer+' | Location: '+location+' | Quantity: '+quantity+' kg | KSh '+price+'/kg';
+item.append(title,details);
+document.getElementById('productList').appendChild(item);
+document.getElementById('message').textContent='Sample listing added on this page!';
+e.target.reset();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FarmPrice World</title><style>body{font-family:Arial;margin:0;background:#eef3ee}header{background:#155b30;color:#fff;padding:15px;position:sticky;top:0}main{max-width:600px;margin:auto;padding:12px}.card{background:#fff;border-radius:14px;padding:15px;margin:12px 0}input,textarea,button{width:100%;padding:12px;margin:5px 0;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}button{background:#1e7d3a;color:#fff;border:0;font-weight:bold}.row{display:flex;gap:8px}.row button{background:#eef3ee;color:#155b30}.avatar{width:42px;height:42px;border-radius:50%;background:#1e7d3a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}.head{display:flex;gap:10px;align-items:center}.small{color:#666;font-size:13px}.comment{background:#f1f1f1;padding:8px;border-radius:10px;margin:5px 0}</style></head><body><header><h2>🌍 FarmPrice World</h2><div>Farmers · Buyers · Markets</div></header><main><div class="card"><h3>📦 Create Post</h3><input id="name" placeholder="Your name"><input id="place" placeholder="Location, e.g. Migori"><input id="product" placeholder="Product, e.g. Maize 90kg"><input id="price" placeholder="Price, e.g. KSh 50/kg"><input id="phone" placeholder="WhatsApp, e.g. 2547..."><textarea id="desc" placeholder="Write about your produce..."></textarea><button onclick="addPost()">Post</button></div><div id="feed"></div></main><script>let posts=JSON.parse(localStorage.getItem('farmPosts')||'[]');if(!posts.length)posts=[{name:'Castro Fidel',place:'Migori',product:'🌽 Maize 90kg',price:'KSh 50/kg',desc:'Fresh maize available.',phone:'',likes:0,comments:[]}];function save(){localStorage.setItem('farmPosts',JSON.stringify(posts));render()}function render(){let f=document.getElementById('feed');f.innerHTML='';posts.forEach((p,i)=>{let d=document.createElement('div');d.className='card';d.innerHTML='<div class="head"><div class="avatar">'+p.name[0]+'</div><div><b>'+p.name+'</b><div class="small">'+p.place+'</div></div></div><h3>'+p.product+'</h3><p>'+p.desc+'</p><b>'+p.price+'</b><div class="row"><button onclick="likePost('+i+')">👍 Like ('+p.likes+')</button><button onclick="document.getElementById(\'c'+i+'\').focus()">💬 Comment</button><button onclick="msg('+i+')">📩 Message</button></div>'+p.comments.map(c=>'<div class="comment">'+c+'</div>').join('')+'<input id="c'+i+'" placeholder="Write a comment..."><button onclick="addComment('+i+')">Send Comment</button>';f.appendChild(d)})}function v(id){return document.getElementById(id).value.trim()}function addPost(){if(!v('name')||!v('product'))return alert('Enter name and product');posts.unshift({name:v('name'),place:v('place'),product:v('product'),price:v('price'),desc:v('desc'),phone:v('phone'),likes:0,comments:[]});save();alert('Posted!')}function likePost(i){posts[i].likes++;save()}function addComment(i){let e=document.getElementById('c'+i);if(e.value.trim()){posts[i].comments.push(e.value.trim());save()}}function msg(i){let p=posts[i];p.phone?window.open('https://wa.me/'+p.phone):alert('No WhatsApp number yet')}render();</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b38">
+<title>FarmPrice World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f3;color:#203328}
+header{background:#176b38;color:white;padding:20px}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0}
+nav{display:flex;gap:18px;overflow:auto;background:#104d2a;padding:14px}
+nav a{color:white;text-decoration:none;white-space:nowrap}
+main{max-width:950px;margin:auto;padding:18px}
+.hero{background:#dcefe0;padding:25px;border-radius:15px}
+.hero h2{font-size:27px;margin-top:0;color:#155b30}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd7ce;border-radius:8px;font-size:16px}
+button{background:#176b38;color:white;border:0;border-radius:8px;padding:12px 18px;font-size:15px;cursor:pointer}
+.section{margin-top:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:white;padding:16px;border-radius:12px;box-shadow:0 2px 7px #00000010}
+.card h3{margin:5px 0;color:#176b38}
+.price{font-size:21px;font-weight:bold}
+.small{color:#68766c;font-size:13px}
+.listing{background:white;padding:15px;border-radius:10px;margin:10px 0}
+footer{background:#104d2a;color:white;text-align:center;padding:25px;margin-top:35px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌱 FarmPrice World</h1>
+<p>Connecting Farmers, Buyers and Agricultural Markets</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#prices">Market Prices</a>
+<a href="#products">Products</a>
+<a href="#sell">Sell Produce</a>
+<a href="#about">About</a>
+</nav>
+
+<main>
+<section class="hero" id="home">
+<h2>Welcome to FarmPrice World 🌍</h2>
+<p>Discover agricultural products, compare market prices and connect with farmers and buyers.</p>
+<input id="search" placeholder="Search maize, beans, potatoes..." oninput="searchProducts()">
+<button onclick="document.getElementById('products').scrollIntoView()">Explore Products</button>
+</section>
+
+<section class="section" id="prices">
+<h2>📊 Agricultural Market Prices</h2>
+<p class="small">Illustrative sample prices in Kenya shillings. These are not live market quotations.</p>
+<div class="cards">
+<div class="card"><h3>🌽 Maize</h3><div class="price">KSh 50</div><p class="small">Per kg · Sample</p></div>
+<div class="card"><h3>🫘 Beans</h3><div class="price">KSh 120</div><p class="small">Per kg · Sample</p></div>
+<div class="card"><h3>🥔 Potatoes</h3><div class="price">KSh 45</div><p class="small">Per kg · Sample</p></div>
+<div class="card"><h3>🍅 Tomatoes</h3><div class="price">KSh 80</div><p class="small">Per kg · Sample</p></div>
+</div>
+</section>
+
+<section class="section" id="products">
+<h2>🛒 Agricultural Products</h2>
+<div id="productList">
+<div class="listing" data-name="maize"><h3>🌽 Maize</h3><p>Available agricultural produce</p></div>
+<div class="listing" data-name="beans"><h3>🫘 Beans</h3><p>Available agricultural produce</p></div>
+<div class="listing" data-name="potatoes"><h3>🥔 Potatoes</h3><p>Available agricultural produce</p></div>
+<div class="listing" data-name="tomatoes"><h3>🍅 Tomatoes</h3><p>Available agricultural produce</p></div>
+</div>
+</section>
+
+<section class="section" id="sell">
+<h2>📦 List Your Produce</h2>
+<p>Farmers can prepare a produce listing here.</p>
+<form onsubmit="addProduct(event)">
+<input id="farmer" placeholder="Your name" required>
+<input id="location" placeholder="County or town" required>
+<input id="produce" placeholder="Product name" required>
+<input id="quantity" type="number" min="1" placeholder="Quantity in kg" required>
+<input id="askingPrice" type="number" min="1" placeholder="Price per kg (KSh)" required>
+<button type="submit">Add Sample Listing</button>
+</form>
+<div id="message"></div>
+</section>
+
+<section class="section" id="about">
+<h2>About FarmPrice World</h2>
+<p>FarmPrice World aims to connect farmers, buyers and agricultural businesses, beginning in Kenya and expanding globally.</p>
+<p>Our mission is to make agricultural markets more accessible and transparent.</p>
+</section>
+</main>
+
+<footer>
+<h3>🌱 FarmPrice World</h3>
+<p>Growing Agriculture. Connecting Markets. Empowering Farmers.</p>
+<p>© 2027 FarmPrice World</p>
+</footer>
+
+<script>
+function searchProducts(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.listing').forEach(item=>{
+item.style.display=item.dataset.name.includes(q)?'block':'none';
+});
+}
+function addProduct(e){
+e.preventDefault();
+const name=document.getElementById('produce').value;
+const farmer=document.getElementById('farmer').value;
+const location=document.getElementById('location').value;
+const quantity=document.getElementById('quantity').value;
+const price=document.getElementById('askingPrice').value;
+const item=document.createElement('div');
+item.className='listing';
+const title=document.createElement('h3');
+title.textContent=name;
+const details=document.createElement('p');
+details.textContent='Seller: '+farmer+' | Location: '+location+' | Quantity: '+quantity+' kg | KSh '+price+'/kg';
+item.append(title,details);
+document.getElementById('productList').appendChild(item);
+document.getElementById('message').textContent='Sample listing added on this page!';
+e.target.reset();
+}
+</script>
+</body>
+</html>
